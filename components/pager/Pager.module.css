@@ -1,0 +1,17 @@
+
+.pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 17px;
+    border-top: 1px solid #27323d;
+    color: var(--faint);
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .pagerBtns {
+    display: flex;
+    gap: 8px;
+  }

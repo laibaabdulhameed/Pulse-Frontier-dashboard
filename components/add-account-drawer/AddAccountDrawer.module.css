@@ -1,0 +1,91 @@
+
+
+.drawer {
+    position: fixed;
+    top: 0;
+    right: -480px;
+    width: 460px;
+    max-width: 95vw;
+    height: 100vh;
+    background: #141b22;
+    border-left: 1px solid var(--border);
+    padding: 22px;
+    transition: right .25s ease;
+    overflow-y: auto;
+    z-index: 5;
+  }
+  
+  .drawer.open {
+    right: 0;
+  }
+  
+  .drawerHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  
+  .close {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  .error {
+    color: var(--red);
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+  
+  .formGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .fieldFull {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .field label,
+  .fieldFull label {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  
+  .hint {
+    color: var(--faint);
+    font-size: 11px;
+  }
+  
+  .actions {
+    margin-top: 16px;
+    padding-top: 15px;
+    border-top: 1px solid #27323d;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  
+  @media (max-width: 950px) {
+    .formGrid {
+      grid-template-columns: 1fr;
+    }
+    .field {
+      grid-column: auto;
+    }
+  }

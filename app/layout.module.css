@@ -1,0 +1,19 @@
+
+.app {
+    min-height: 100vh;
+    display: flex;
+  }
+  
+  .main {
+    margin-left: 220px;
+    width: calc(100% - 220px);
+    padding: 30px 34px 60px;
+  }
+  
+  @media (max-width: 950px) {
+    .main {
+      margin-left: 0;
+      width: 100%;
+      padding: 22px 16px 45px;
+    }
+  }
