@@ -40,7 +40,7 @@ export default function AddAccountDrawer({ open, onClose }) {
     setForm(prev => ({ ...prev, [field]: value }));
   }
 
-  function handleSave() {
+  async function handleSave() {
     const name = form.name.trim();
     const email = form.email.trim();
     const rate = parseFloat(form.rate);
@@ -48,7 +48,7 @@ export default function AddAccountDrawer({ open, onClose }) {
     const discountRate = parseFloat(form.discountRate) || 0;
     const code = form.code.trim().toUpperCase();
     const recruitedBy = form.type === 'recruited' ? form.recruiterId : null;
-
+  
     if (!name || !email || !code || isNaN(rate)) {
       setError('Name, email, referral code, and commission rate are required.');
       return;
@@ -61,12 +61,19 @@ export default function AddAccountDrawer({ open, onClose }) {
       setError('An influencer needs a recruiting salesperson. Add a salesperson first.');
       return;
     }
-
+  
     const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + Math.random().toString(36).slice(2, 5);
-
-    saveAccount({ id, name, email, type: form.type, code, rate, overrideRate, discountRate, recruitedBy, status: form.status });
-    handleClose();
+  
+    try {
+      await saveAccount({ id, name, email, type: form.type, code, rate, overrideRate, discountRate, recruitedBy, status: form.status });
+      handleClose();
+    } catch (err) {
+      setError(err.message || 'Failed to save account — please try again.');
+      // form stays open, values are preserved, so the user doesn't retype everything
+    }
   }
+
+
 
   return (
     <aside className={`${styles.drawer} ${open ? styles.open : ''}`}>

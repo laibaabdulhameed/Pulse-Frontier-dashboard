@@ -1,4 +1,3 @@
-// components/add-sale-modal/AddSaleModal.js
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -17,12 +16,14 @@ export default function AddSaleModal({ open, onClose }) {
   const { accounts, findAccountByCode, creditedSalesperson, saveManualSale } = useApp();
   const [form, setForm] = useState(EMPTY_FORM);
   const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
 
   // reset + default the date and code whenever the modal opens
   useEffect(() => {
     if (open) {
       setForm({ ...EMPTY_FORM, date: todayISO(), code: accounts[0]?.code || '' });
       setError('');
+      setSaving(false);
     }
   }, [open, accounts]);
 
@@ -39,7 +40,7 @@ export default function AddSaleModal({ open, onClose }) {
     if (e.target === e.currentTarget) onClose();
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
 
     if (!form.date || !form.order.trim() || !form.customer.trim() || !form.product.trim() || !form.amount) {
@@ -73,8 +74,16 @@ export default function AddSaleModal({ open, onClose }) {
       soldByName: person.name,                                         // used only for the toast message
     };
 
-    saveManualSale(saleData);
-    onClose();
+    setError('');
+    setSaving(true);
+    try {
+      await saveManualSale(saleData);
+      onClose();
+    } catch (err) {
+      setError(err.message || 'Failed to save sale. Please try again.');
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
@@ -143,8 +152,8 @@ export default function AddSaleModal({ open, onClose }) {
           {error && <div className={styles.error}>{error}</div>}
 
           <div className={styles.actions}>
-            <button className="btn btnSecondary" type="button" onClick={onClose}>Cancel</button>
-            <button className="btn" type="submit">Save Sale</button>
+            <button className="btn btnSecondary" type="button" onClick={onClose} disabled={saving}>Cancel</button>
+            <button className="btn" type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save Sale'}</button>
           </div>
         </form>
       </div>
