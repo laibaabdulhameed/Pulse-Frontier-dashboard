@@ -8,36 +8,34 @@ export async function GET() {
 export async function POST(request) {
   const newSale = await request.json();
 
-  if (!newSale.date || !newSale.order || !newSale.customer?.trim() || !newSale.product?.trim() || !newSale.code) {
-    return Response.json({ error: 'Date, order, customer, product, and code are required.' }, { status: 400 });
-  }
-  if (typeof newSale.amount !== 'number' || isNaN(newSale.amount) || newSale.amount <= 0) {
-    return Response.json({ error: 'Commissionable Sale must be a positive number.' }, { status: 400 });
+  if (!newSale.sale_date || !newSale.order_number || !newSale.customer_name || !newSale.product || newSale.amount == null || !newSale.account_id) {
+    return Response.json({ error: 'sale_date, order_number, customer_name, product, amount, and account_id are required.' }, { status: 400 });
   }
 
   const sales = await readData('sales.json');
 
-  // server owns the id, same reasoning as it will for payouts:
-  // client-side counters (nextSaleId) don't survive a refresh reliably
-  const nextId = sales.reduce((max, s) => Math.max(max, s.id), 0) + 1;
+  if (sales.some(s => s.order_number === newSale.order_number)) {
+    return Response.json({ error: `Order number "${newSale.order_number}" already exists.` }, { status: 409 });
+  }
 
-  const sale = {
-    id: nextId,
-    date: newSale.date,
-    order: newSale.order,
-    customer: newSale.customer.trim(),
-    product: newSale.product.trim(),
+  const id = 'sale-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const saleToSave = {
+    id,
+    sale_date: newSale.sale_date,
+    order_number: newSale.order_number,
+    customer_name: newSale.customer_name,
+    product: newSale.product,
     amount: newSale.amount,
-    code: newSale.code,
-    status: newSale.status || 'Approved',
-    personalRate: newSale.personalRate ?? 0,
-    overrideRate: newSale.overrideRate ?? 0,
-    personalBatchId: null,
-    overrideBatchId: null,
+    account_id: newSale.account_id,
+    status: newSale.status || 'approved',
+    personal_rate_snap: newSale.personal_rate_snap,
+    override_rate_snap: newSale.override_rate_snap || 0,
+    personal_batch_id: null,
+    override_batch_id: null,
   };
 
-  sales.push(sale);
+  sales.push(saleToSave);
   await writeData('sales.json', sales);
 
-  return Response.json(sale, { status: 201 });
+  return Response.json(saleToSave, { status: 201 });
 }

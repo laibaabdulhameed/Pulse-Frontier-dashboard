@@ -11,17 +11,7 @@ export async function PATCH(request, { params }) {
     return Response.json({ error: `Account "${id}" not found.` }, { status: 404 });
   }
 
-  // pendingAdjustmentDelta is a special key: apply it as an atomic
-  // increment against the value on disk right now, rather than the
-  // client sending an absolute number computed from a possibly-stale
-  // read. Everything else in `updates` still merges normally.
-  const { pendingAdjustmentDelta, ...directUpdates } = updates;
-  const current = accounts[index];
-  const nextPendingAdjustment = pendingAdjustmentDelta != null
-    ? (current.pendingAdjustment || 0) + pendingAdjustmentDelta
-    : current.pendingAdjustment;
-
-  accounts[index] = { ...current, ...directUpdates, pendingAdjustment: nextPendingAdjustment };
+  accounts[index] = { ...accounts[index], ...updates };
   await writeData('accounts.json', accounts);
 
   return Response.json(accounts[index]);

@@ -2,9 +2,10 @@
 
 import { createContext, useContext, useState, useCallback, useEffect, useMemo } from 'react';
 import { findAccountByCode, creditedSalesperson } from '../lib/accounts';
-import { getAccounts, createAccount, updateAccount, adjustPendingAdjustment } from '../lib/api/accounts';
+import { getAccounts, createAccount, updateAccount } from '../lib/api/accounts';
 import { getSales, createSale, updateSale } from '../lib/api/sales';
 import { getPayouts, updatePayout as updatePayoutApi, runPayoutBatch as runPayoutBatchApi } from '../lib/api/payouts';
+import { getAdjustments, createAdjustment } from '../lib/api/adjustments';
 
 const AppContext = createContext(null);
 
@@ -22,6 +23,8 @@ export function AppProvider({ children }) {
   const [salesLoading, setSalesLoading] = useState(true);
   const [payouts, setPayouts] = useState([]);
   const [payoutsLoading, setPayoutsLoading] = useState(true);
+  const [adjustments, setAdjustments] = useState([]);
+  const [adjustmentsLoading, setAdjustmentsLoading] = useState(true);
   const [simulatedToday, setSimulatedTodayState] = useState(new Date());
   const [toasts, setToasts] = useState([]);
 
@@ -52,16 +55,24 @@ export function AppProvider({ children }) {
       .finally(() => setPayoutsLoading(false));
   }, [toast]);
 
-  // derived, not stored separately — this IS the accounts' pendingAdjustment
-  // field, reshaped into the { payeeId: amount } map the rest of the app
-  // already expects, so no other component needs to change
+  useEffect(() => {
+    getAdjustments()
+      .then(data => setAdjustments(data))
+      .catch(err => toast(`Failed to load adjustments: ${err.message}`))
+      .finally(() => setAdjustmentsLoading(false));
+  }, [toast]);
+
+  // derived from unconsumed adjustment rows — same { payeeId: amount } shape
+  // as before, so PayoutsTable and everything else downstream is unaffected
   const pendingAdjustments = useMemo(() => {
     const map = {};
-    accounts.forEach(a => {
-      if (a.pendingAdjustment) map[a.id] = a.pendingAdjustment;
+    adjustments.forEach(adj => {
+      if (adj.consumedIn == null) {
+        map[adj.payeeId] = (map[adj.payeeId] || 0) + adj.amount;
+      }
     });
     return map;
-  }, [accounts]);
+  }, [adjustments]);
 
   const setSimulatedToday = useCallback(dateValue => {
     if (!dateValue) return;
@@ -127,16 +138,28 @@ export function AppProvider({ children }) {
       setSales(prev => prev.map(x => (x.id === id ? updatedSale : x)));
 
       if (wasPersonalBatched || wasOverrideBatched) {
-        // queue the clawback as a persisted, atomic delta on the account —
-        // survives refresh, no more living only in React state
+        // each clawback is now its own traceable ledger row, not a
+        // running number — source_sale_id ties it back to this refund
+        const created = [];
         if (wasPersonalBatched && prevCommission.personal > 0 && payee) {
-          const updatedPayee = await adjustPendingAdjustment(payee.id, -prevCommission.personal);
-          setAccounts(prev => prev.map(x => (x.id === payee.id ? updatedPayee : x)));
+          const adj = await createAdjustment({
+            payeeId: payee.id,
+            sourceSaleId: s.id,
+            amount: -prevCommission.personal,
+            reason: 'refund_clawback',
+          });
+          created.push(adj);
         }
         if (wasOverrideBatched && prevCommission.override > 0 && owner) {
-          const updatedOwner = await adjustPendingAdjustment(owner.id, -prevCommission.override);
-          setAccounts(prev => prev.map(x => (x.id === owner.id ? updatedOwner : x)));
+          const adj = await createAdjustment({
+            payeeId: owner.id,
+            sourceSaleId: s.id,
+            amount: -prevCommission.override,
+            reason: 'refund_clawback',
+          });
+          created.push(adj);
         }
+        setAdjustments(prev => [...prev, ...created]);
         toast(`Refund approved for ${s.order}. A clawback adjustment was queued for the next payout batch.`);
       } else {
         toast(`Refund approved for ${s.order} — commission zeroed, it hadn't been batched yet.`);
@@ -153,7 +176,8 @@ export function AppProvider({ children }) {
       if (result.created > 0) {
         setSales(result.sales);
         setPayouts(result.payouts);
-        setAccounts(result.accounts); // picks up the pendingAdjustment: 0 resets
+        setAccounts(result.accounts);
+        setAdjustments(result.adjustments); // picks up consumed_in stamps
         let msg = `${result.label} created: ${result.created} payout line${result.created === 1 ? '' : 's'}.`;
         if (result.notYetEligibleCount > 0) msg += ` (${result.notYetEligibleCount} more sale${result.notYetEligibleCount === 1 ? '' : 's'} still waiting on eligibility.)`;
         toast(msg);
@@ -220,7 +244,8 @@ export function AppProvider({ children }) {
   }, [toast]);
 
   const value = {
-    accounts, accountsLoading, sales, salesLoading, payouts, payoutsLoading, pendingAdjustments, simulatedToday, toasts,
+    accounts, accountsLoading, sales, salesLoading, payouts, payoutsLoading,
+    pendingAdjustments, adjustmentsLoading, simulatedToday, toasts,
     setSimulatedToday, setAccountStatus, setSaleStatus, rejectRefund, approveRefund,
     runPayoutBatch, approvePayout, markPaid, saveAccount, saveManualSale,
     creditedSalesperson: account => creditedSalesperson(accounts, account),

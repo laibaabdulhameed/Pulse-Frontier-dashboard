@@ -1,0 +1,4 @@
+[
+    { "id": "batch-1", "label": "May 2026", "as_of_date": "2026-05-31", "created_at": "2026-05-31T00:00:00Z" },
+    { "id": "batch-2", "label": "Jun 2026", "as_of_date": "2026-06-30", "created_at": "2026-06-30T00:00:00Z" }
+  ]

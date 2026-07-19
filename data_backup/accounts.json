@@ -1,0 +1,11 @@
+[
+  { "id": "marcus", "name": "Marcus Webb", "email": "marcus@pulsefrontier.com", "type": "salesperson", "code": "MARCUS10", "personal_rate": 10, "override_rate": 3, "discount_rate": 10, "recruited_by": null, "status": "active", "pendingAdjustment": 0 },
+  { "id": "dana", "name": "Dana Ruiz", "email": "dana@pulsefrontier.com", "type": "salesperson", "code": "DANA12", "personal_rate": 12, "override_rate": 2.5, "discount_rate": 12, "recruited_by": null, "status": "active", "pendingAdjustment": 0 },
+  { "id": "priya", "name": "Priya Shah", "email": "priya@pulsefrontier.com", "type": "salesperson", "code": "PRIYA11", "personal_rate": 11, "override_rate": 2, "discount_rate": 10, "recruited_by": null, "status": "active", "pendingAdjustment": 0 },
+  { "id": "jordan", "name": "Jordan Lee", "email": "jordan@pulsefrontier.com", "type": "salesperson", "code": "JORDAN9", "personal_rate": 9, "override_rate": 2, "discount_rate": 10, "recruited_by": null, "status": "pending_setup", "pendingAdjustment": 0 },
+  { "id": "casey", "name": "Casey Nguyen", "email": "casey@example.com", "type": "influencer", "code": "CASEY-N10", "personal_rate": 13, "override_rate": 0, "discount_rate": 10, "recruited_by": "marcus", "status": "active", "pendingAdjustment": 0 },
+  { "id": "ray", "name": "Ray Patton", "email": "ray@example.com", "type": "influencer", "code": "RAY-P8", "personal_rate": 13, "override_rate": 0, "discount_rate": 8, "recruited_by": "marcus", "status": "hold", "pendingAdjustment": 0 },
+  { "id": "jess", "name": "Jess Lin", "email": "jess@example.com", "type": "influencer", "code": "JESSL9", "personal_rate": 13, "override_rate": 0, "discount_rate": 9, "recruited_by": "dana", "status": "active", "pendingAdjustment": 0 },
+  { "id": "omar", "name": "Omar Delgado", "email": "omar@example.com", "type": "influencer", "code": "OMARD12", "personal_rate": 13, "override_rate": 0, "discount_rate": 12, "recruited_by": "priya", "status": "active", "pendingAdjustment": 0 },
+  { "id": "lena", "name": "Lena Ford", "email": "lena@example.com", "type": "influencer", "code": "LENAF7", "personal_rate": 13, "override_rate": 0, "discount_rate": 10, "recruited_by": "dana", "status": "active", "pendingAdjustment": 0 }
+]

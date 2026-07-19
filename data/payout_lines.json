@@ -1,0 +1,152 @@
+[
+  {
+    "id": "line-1",
+    "batch_id": "batch-1",
+    "payee_id": "marcus",
+    "personal_amount": 210.4,
+    "override_amount": 58,
+    "adjustment_amount": 0,
+    "status": "paid",
+    "paid_date": "2026-05-31"
+  },
+  {
+    "id": "line-2",
+    "batch_id": "batch-1",
+    "payee_id": "dana",
+    "personal_amount": 167.88,
+    "override_amount": 31.5,
+    "adjustment_amount": 0,
+    "status": "paid",
+    "paid_date": "2026-05-31"
+  },
+  {
+    "id": "line-3",
+    "batch_id": "batch-1",
+    "payee_id": "casey",
+    "personal_amount": 144,
+    "override_amount": 0,
+    "adjustment_amount": 0,
+    "status": "paid",
+    "paid_date": "2026-05-31"
+  },
+  {
+    "id": "line-4",
+    "batch_id": "batch-1",
+    "payee_id": "jess",
+    "personal_amount": 98.1,
+    "override_amount": 0,
+    "adjustment_amount": 0,
+    "status": "paid",
+    "paid_date": "2026-05-31"
+  },
+  {
+    "id": "line-5",
+    "batch_id": "batch-2",
+    "payee_id": "marcus",
+    "personal_amount": 184,
+    "override_amount": 66.3,
+    "adjustment_amount": 0,
+    "status": "paid",
+    "paid_date": "2026-06-30"
+  },
+  {
+    "id": "line-6",
+    "batch_id": "batch-2",
+    "payee_id": "dana",
+    "personal_amount": 201.12,
+    "override_amount": 0,
+    "adjustment_amount": -9,
+    "status": "paid",
+    "paid_date": "2026-06-30"
+  },
+  {
+    "id": "line-7",
+    "batch_id": "batch-2",
+    "payee_id": "priya",
+    "personal_amount": 132.55,
+    "override_amount": 24.1,
+    "adjustment_amount": 0,
+    "status": "paid",
+    "paid_date": "Jul 19, 2026"
+  },
+  {
+    "id": "line-8",
+    "batch_id": "batch-2",
+    "payee_id": "ray",
+    "personal_amount": 96,
+    "override_amount": 0,
+    "adjustment_amount": 0,
+    "status": "account_hold",
+    "paid_date": null
+  },
+  {
+    "id": "line-9",
+    "batch_id": "batch-2",
+    "payee_id": "omar",
+    "personal_amount": 118.8,
+    "override_amount": 0,
+    "adjustment_amount": 0,
+    "status": "paid",
+    "paid_date": "Jul 19, 2026"
+  },
+  {
+    "id": "line-10",
+    "batch_id": "batch-2",
+    "payee_id": "lena",
+    "personal_amount": 63.7,
+    "override_amount": 0,
+    "adjustment_amount": 0,
+    "status": "paid",
+    "paid_date": "Jul 19, 2026"
+  },
+  {
+    "id": "19b32279-64f8-4b94-98de-3e97861fd1ea",
+    "batch_id": "1ec66c19-3526-45d2-8f8a-39eb8d85dc1d",
+    "payee_id": "marcus",
+    "personal_amount": 120,
+    "override_amount": 36,
+    "adjustment_amount": 0,
+    "status": "paid",
+    "paid_date": "Jul 19, 2026"
+  },
+  {
+    "id": "f4b202a4-bfb0-4142-bf48-00f8333e203e",
+    "batch_id": "1ec66c19-3526-45d2-8f8a-39eb8d85dc1d",
+    "payee_id": "dana",
+    "personal_amount": 0,
+    "override_amount": 7.425000000000001,
+    "adjustment_amount": 0,
+    "status": "paid",
+    "paid_date": "Jul 19, 2026"
+  },
+  {
+    "id": "a4cc2dc8-dc6f-484f-bedf-0346013d5a45",
+    "batch_id": "1ec66c19-3526-45d2-8f8a-39eb8d85dc1d",
+    "payee_id": "priya",
+    "personal_amount": 10.89,
+    "override_amount": 0,
+    "adjustment_amount": 0,
+    "status": "pending_approval",
+    "paid_date": null
+  },
+  {
+    "id": "3c700cba-0668-46c1-a08a-a1c776a85213",
+    "batch_id": "1ec66c19-3526-45d2-8f8a-39eb8d85dc1d",
+    "payee_id": "casey",
+    "personal_amount": 120,
+    "override_amount": 0,
+    "adjustment_amount": 0,
+    "status": "pending_approval",
+    "paid_date": null
+  },
+  {
+    "id": "da62ea39-4817-48b2-ae81-3a125a5c6a25",
+    "batch_id": "1ec66c19-3526-45d2-8f8a-39eb8d85dc1d",
+    "payee_id": "jess",
+    "personal_amount": 26.73,
+    "override_amount": 0,
+    "adjustment_amount": 0,
+    "status": "pending_approval",
+    "paid_date": null
+  }
+]

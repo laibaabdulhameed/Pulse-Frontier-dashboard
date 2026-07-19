@@ -1,0 +1,12 @@
+[
+    { "id": "line-1", "batch_id": "batch-1", "payee_id": "marcus", "personal_amount": 210.40, "override_amount": 58.00, "adjustment_amount": 0, "status": "paid", "paid_date": "2026-05-31" },
+    { "id": "line-2", "batch_id": "batch-1", "payee_id": "dana", "personal_amount": 167.88, "override_amount": 31.50, "adjustment_amount": 0, "status": "paid", "paid_date": "2026-05-31" },
+    { "id": "line-3", "batch_id": "batch-1", "payee_id": "casey", "personal_amount": 144.00, "override_amount": 0, "adjustment_amount": 0, "status": "paid", "paid_date": "2026-05-31" },
+    { "id": "line-4", "batch_id": "batch-1", "payee_id": "jess", "personal_amount": 98.10, "override_amount": 0, "adjustment_amount": 0, "status": "paid", "paid_date": "2026-05-31" },
+    { "id": "line-5", "batch_id": "batch-2", "payee_id": "marcus", "personal_amount": 184.00, "override_amount": 66.30, "adjustment_amount": 0, "status": "paid", "paid_date": "2026-06-30" },
+    { "id": "line-6", "batch_id": "batch-2", "payee_id": "dana", "personal_amount": 201.12, "override_amount": 0, "adjustment_amount": -9.00, "status": "paid", "paid_date": "2026-06-30" },
+    { "id": "line-7", "batch_id": "batch-2", "payee_id": "priya", "personal_amount": 132.55, "override_amount": 24.10, "adjustment_amount": 0, "status": "scheduled", "paid_date": "2026-07-31" },
+    { "id": "line-8", "batch_id": "batch-2", "payee_id": "ray", "personal_amount": 96.00, "override_amount": 0, "adjustment_amount": 0, "status": "account_hold", "paid_date": null },
+    { "id": "line-9", "batch_id": "batch-2", "payee_id": "omar", "personal_amount": 118.80, "override_amount": 0, "adjustment_amount": 0, "status": "pending_approval", "paid_date": null },
+    { "id": "line-10", "batch_id": "batch-2", "payee_id": "lena", "personal_amount": 63.70, "override_amount": 0, "adjustment_amount": 0, "status": "pending_approval", "paid_date": null }
+  ]
